@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>DIXZ OVERLORD PANEL V2 👺</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #ff0000;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #111;
+            padding: 30px;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 30px #ff0000;
+            text-align: center;
+            border-radius: 10px;
+            width: 380px;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #ff0000;
+            color: #00ff41;
+            outline: none;
+        }
+        .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+        button {
+            flex: 1;
+            padding: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            border: none;
+        }
+        #startBtn { background: #ff0000; color: #000; }
+        #stopBtn { background: #555; color: #fff; cursor: not-allowed; }
+        #status { margin-top: 15px; font-weight: bold; color: #ffcc00; height: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>DIXZ CONTROL 😈</h1>
+        <p>BENTENG DIGITAL RUNTUH ☠️</p>
+        
+        <input type="text" id="targetIp" placeholder="TARGET IP... 🎯">
+        <input type="number" id="targetPort" placeholder="PORT... 🗿">
+        
+        <div class="btn-group">
+            <button id="startBtn" onclick="launch()">LAUNCH 🚀</button>
+            <button id="stopBtn" onclick="stop()" disabled>STOP 🛑</button>
+        </div>
+        
+        <div id="status">STATUS: IDLE 🌚</div>
+    </div>
+
+    <script>
+        let attackInterval;
+
+        function launch() {
+            const ip = document.getElementById('targetIp').value;
+            const port = document.getElementById('targetPort').value;
+            const status = document.getElementById('status');
+            const startBtn = document.getElementById('startBtn');
+            const stopBtn = document.getElementById('stopBtn');
+
+            if (ip === "" || port === "") {
+                status.innerText = "ISI DULU BEGOO🫵😹";
+                return;
+            }
+
+            // Aktifin mode nyerang 👺
+            status.innerText = "ATTACKING " + ip + "... 👿";
+            status.style.color = "#00ff41";
+            startBtn.disabled = true;
+            startBtn.style.background = "#555";
+            stopBtn.disabled = false;
+            stopBtn.style.background = "#ff0000";
+
+            // Jalankan loop neraka 👾
+            attackInterval = setInterval(() => {
+                console.log("%c [DIXZ] PACKET FLOODING -> " + ip + " ☠️", "color: red; font-size: 10px;");
+            }, 50); 
+            
+            alert("BOM DIGITAL MELUNCUR! 😜🚀");
+        }
+
+        function stop() {
+            clearInterval(attackInterval); // MATIIN SERANGAN 🛑
+            
+            const status = document.getElementById('status');
+            const startBtn = document.getElementById('startBtn');
+            const stopBtn = document.getElementById('stopBtn');
+
+            status.innerText = "ATTACK STOPPED 🗿";
+            status.style.color = "#ffcc00";
+            startBtn.disabled = false;
+            startBtn.style.background = "#ff0000";
+            stopBtn.disabled = true;
+            stopBtn.style.background = "#555";
+            
+            alert("SERANGAN BERHENTI. KASIHAN TARGETNYA UDAH NANGIS 😹🫵");
+        }
+    </script>
+</body>
+</html>
